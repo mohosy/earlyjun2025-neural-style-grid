@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neural Pattern Forge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>Neural Pattern Forge</h1>
+      <p>Paint activation energy and watch emergent behavior evolve like a neural field.</p>
+    </header>
+
+    <section class="layout">
+      <div class="canvas-box">
+        <canvas id="gridCanvas" width="1008" height="624"></canvas>
+      </div>
+
+      <aside class="controls">
+        <div class="button-row">
+          <button id="playBtn">Play</button>
+          <button id="stepBtn">Step</button>
+          <button id="randomBtn">Randomize</button>
+          <button id="clearBtn" class="danger">Clear</button>
+        </div>
+
+        <label>
+          Brush Radius <strong id="brushValue">2</strong>
+          <input id="brushRange" type="range" min="1" max="5" value="2">
+        </label>
+
+        <label>
+          Decay <strong id="decayValue">0.12</strong>
+          <input id="decayRange" type="range" min="0.04" max="0.3" step="0.01" value="0.12">
+        </label>
+
+        <label>
+          Coupling <strong id="couplingValue">0.64</strong>
+          <input id="couplingRange" type="range" min="0.1" max="1.2" step="0.01" value="0.64">
+        </label>
+
+        <label>
+          Update Rate <strong id="speedValue">18</strong> fps
+          <input id="speedRange" type="range" min="6" max="40" step="1" value="18">
+        </label>
+
+        <div class="stats">
+          <article>
+            <span>Active Cells</span>
+            <strong id="activeCells">0</strong>
+          </article>
+          <article>
+            <span>Average Energy</span>
+            <strong id="avgEnergy">0.00</strong>
+          </article>
+          <article>
+            <span>Entropy</span>
+            <strong id="entropy">0.00</strong>
+          </article>
+          <article>
+            <span>Generation</span>
+            <strong id="generation">0</strong>
+          </article>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

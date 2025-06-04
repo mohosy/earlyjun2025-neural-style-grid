@@ -1,0 +1,139 @@
+:root {
+  --bg: #0f0f12;
+  --bg-2: #181b20;
+  --card: rgba(22, 28, 34, 0.92);
+  --line: rgba(110, 134, 148, 0.36);
+  --text: #edf2f7;
+  --muted: #a7b2bc;
+  --accent: #2ec4b6;
+  --accent-warm: #ff9f1c;
+  --danger: #e35d5d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Gill Sans", "Segoe UI", sans-serif;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 8%, rgba(46, 196, 182, 0.18), transparent 35%),
+    radial-gradient(circle at 90% 2%, rgba(255, 159, 28, 0.15), transparent 33%),
+    linear-gradient(160deg, #080a0e, #12171d 45%, #0f1217);
+}
+
+.shell {
+  width: min(1260px, 95vw);
+  margin: 2rem auto;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 2.6vw, 2.5rem);
+}
+
+header p {
+  color: var(--muted);
+  margin-top: 0.45rem;
+}
+
+.layout {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: 2.15fr 1fr;
+  gap: 1rem;
+}
+
+.canvas-box,
+.controls {
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.canvas-box {
+  padding: 0.75rem;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(46, 196, 182, 0.3);
+  background: #06090d;
+}
+
+.controls {
+  padding: 1rem;
+  display: grid;
+  align-content: start;
+  gap: 0.95rem;
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+button {
+  border: 1px solid var(--line);
+  background: linear-gradient(150deg, #232c35, #1a2028);
+  color: var(--text);
+  border-radius: 0.65rem;
+  padding: 0.58rem 0.75rem;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button.danger:hover {
+  border-color: var(--danger);
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: #d4dce3;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.stats {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.stats article {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.52rem 0.62rem;
+  border: 1px solid rgba(110, 134, 148, 0.3);
+  border-radius: 0.6rem;
+  background: rgba(24, 31, 37, 0.76);
+}
+
+.stats span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.stats strong {
+  color: #f7fbff;
+  font-family: "Consolas", "Monaco", monospace;
+}
+
+@media (max-width: 1060px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
